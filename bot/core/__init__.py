@@ -1,6 +1,9 @@
-import time
-from bot.core.player import PlayerTracker
+import minescript as m
+from bot.core.player_class import get_player
 
-# INITIALIZATION
-player = PlayerTracker()
-time.sleep(0.5)
+# Player tracker initialization...
+try:
+    player = get_player()
+    player.start()
+except Exception as e:
+    m.echo(f"{type(e)} Error: {e}")
