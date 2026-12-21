@@ -1,0 +1,97 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : [],
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-b5805d5c08fd3d92def4.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.18"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "bot_pathing_cpp",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "build_all_python::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-build_all_python-Debug-612574540460b1533ddf.json",
+					"name" : "build_all_python",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "build_python_3_12::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-build_python_3_12-Debug-4c0028537319b79e9834.json",
+					"name" : "build_python_3_12",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "build_python_3_13::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-build_python_3_13-Debug-6d907ca0afef1ac4d5bd.json",
+					"name" : "build_python_3_13",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "build_python_3_14::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-build_python_3_14-Debug-0b1d78c40ab1fd0a63b3.json",
+					"name" : "build_python_3_14",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "build_python_3_15::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-build_python_3_15-Debug-470784a6443f1aa96436.json",
+					"name" : "build_python_3_15",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/zouda/AppData/Roaming/.minecraft/minescript/.repo/Minecraft-AutoMiner-BOT/build",
+		"source" : "C:/Users/zouda/AppData/Roaming/.minecraft/minescript/.repo/Minecraft-AutoMiner-BOT/bot/pathing/cpp"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	}
+}

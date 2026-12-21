@@ -1,0 +1,7 @@
+C:/Users/zouda/AppData/Roaming/.minecraft/minescript/.repo/Minecraft-AutoMiner-BOT/build/CMakeFiles/build_python_3_12.dir
+C:/Users/zouda/AppData/Roaming/.minecraft/minescript/.repo/Minecraft-AutoMiner-BOT/build/CMakeFiles/build_python_3_13.dir
+C:/Users/zouda/AppData/Roaming/.minecraft/minescript/.repo/Minecraft-AutoMiner-BOT/build/CMakeFiles/build_python_3_14.dir
+C:/Users/zouda/AppData/Roaming/.minecraft/minescript/.repo/Minecraft-AutoMiner-BOT/build/CMakeFiles/build_python_3_15.dir
+C:/Users/zouda/AppData/Roaming/.minecraft/minescript/.repo/Minecraft-AutoMiner-BOT/build/CMakeFiles/build_all_python.dir
+C:/Users/zouda/AppData/Roaming/.minecraft/minescript/.repo/Minecraft-AutoMiner-BOT/build/CMakeFiles/edit_cache.dir
+C:/Users/zouda/AppData/Roaming/.minecraft/minescript/.repo/Minecraft-AutoMiner-BOT/build/CMakeFiles/rebuild_cache.dir
