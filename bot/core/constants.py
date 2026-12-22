@@ -167,14 +167,16 @@ PATH_MAX_DROP_BLOCKS = 3
 
 ## MOTION (phase 3) - smooth yaw/pitch controller (degrees per 0.05s tick)
 MOTION_TICK = ONE_TICK_TIME
-MOTION_YAW_MAX_DEG_PER_TICK = 18.0
-MOTION_PITCH_MAX_DEG_PER_TICK = 8.0
+MOTION_YAW_MAX_DEG_PER_TICK = 15.0
+MOTION_PITCH_MAX_DEG_PER_TICK = 7.0
 MOTION_MIN_DEG_PER_TICK = 0.2
 MOTION_DEADBAND_DEG = 0.4
 MOTION_WALK_GATE_DEG = 15.0
 MOTION_LOOKAHEAD_NODES = 1
 MOTION_SPRINT_MIN_NODES = 4
 MOTION_SPRINT_ENABLED = True
+MOTION_KP = 0.65                        # step = clamp(KP * |err|, MIN, MAX)
+PLAYER_EYE_HEIGHT = 1.62                # aim origin offset above feet
 
 ## COMBAT (phase 5) - hybrid mob handling
 HOSTILE_ENTITY_TYPES = frozenset({

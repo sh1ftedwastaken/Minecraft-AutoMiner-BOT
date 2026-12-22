@@ -4,10 +4,8 @@ import threading
 
 import minescript as m
 import bot.core.minescript_extra as m_extra
-import bot.core.safety_mining as safety
 import bot.core.constants as C
 import bot.core.combat as combat
-from bot.core.restart import restart
 
 
 class PlayerTracker:
@@ -36,8 +34,6 @@ class PlayerTracker:
         # Private
         self._lava_around: set     = set()
         self._nearby_threats: list = []
-        self._combat_active: bool  = False
-        self._auto_tracking: bool  = False
         
         self._restart: bool      = False
         self.stop_tracking: bool = False
@@ -101,8 +97,6 @@ class PlayerTracker:
             self._hazard_detection, "bot-player-hazard"))
         ready_events.append(self._start_thread(
             self._entity_scan, "bot-player-entities"))
-        ready_events.append(self._start_thread(
-            self.auto_stop_restart, "bot-player-watchdog"))
         
         for event in ready_events:
             if not event.wait(timeout=2.0):
@@ -118,7 +112,7 @@ class PlayerTracker:
         
         for thread in list(self._threads):
             if thread is current_thread:
-                continue    # the watchdog stops itself - joining it would raise
+                continue    # avoid joining the current thread
             thread.join(timeout=1)
         
         with self._state_lock:
@@ -168,7 +162,6 @@ class PlayerTracker:
             try:
                 with m.tick_loop:
                     self._sample_hands()
-                    self._auto_select_tool()
             except Exception as e:
                 self._log_error("[player] hand update failed", str(e))
     
@@ -214,65 +207,6 @@ class PlayerTracker:
                     m.echo(f"{m_extra.txt_clr('r')}Entity scan error: {error_message}")
     
     
-    def auto_stop_restart(self) -> None:
-        while (not self._stop_event.is_set()):
-            try:
-                with m.tick_loop:
-                    m.player()   # tick pacing for the watchdog
-                    
-                    if (not self._auto_tracking):
-                        continue
-                    
-                    time_stuck = time.time() - self._last_time_movement
-                    
-                    with self._state_lock:
-                        targeted_entity = self.targeted_entity
-                        lava_around = set(self._lava_around)
-                        main_hand_item = self.main_hand_item
-                        health = self.health
-                        targeted_block = self.targeted_block
-                        combat_active = self._combat_active
-                    
-                    if targeted_entity and (not targeted_entity.name.endswith("gravel")) \
-                       and (not combat.is_hostile(targeted_entity)) and (not combat_active):
-                        m.echo(f"{m_extra.txt_clr('g')}\nENTITY DETECTED: {m_extra.txt_clr('p')}{targeted_entity.name}\n")
-                        self._stop_bot()
-                    
-                    elif lava_around:
-                        m.echo(f"{m_extra.txt_clr('r')}\nVERY CLOSE TO LAVA\n")
-                        safety.lavaSave()
-                        self._stop_bot()
-                    
-                    elif main_hand_item and (not combat_active) and \
-                         (main_hand_item.endswith("sword") or main_hand_item.endswith("_axe")):
-                        m.echo(f"{m_extra.txt_clr('r')}\nPLAYER PULLET OUT HIS COMBAT WEAPON\n")
-                        self._stop_bot()
-                    
-                    elif health <= C.MIN_HEALTH:
-                        m.echo(f"{m_extra.txt_clr('r')}\nPLAYER HAS LOW HEALTH... RECOVER AND TRY AGAIN\n")
-                        self._stop_bot()
-                    
-                    elif (time_stuck > C.STUCK_TIMEOUT * 2.5):
-                        if (not self._restart):
-                            continue
-                        if targeted_block and targeted_block.type.endswith(f"{C.MINING_ORE}_ore"):
-                            self._last_time_movement = time.time()
-                            continue
-                        
-                        restart()
-                        self.stop()
-            except Exception as e:
-                self._log_error("[player] watchdog failed", str(e))
-    
-    
-    def _stop_bot(self) -> None:
-        m.echo(f"{m_extra.txt_clr('y')}\nSTOPPING SCRIPT\n")
-        m_extra.toggle_all(False)
-        
-        self.stop()
-        m_extra.kill_jobs()
-    
-    
     # ------------------------------------------------------------------
     # Sampling
     # ------------------------------------------------------------------
@@ -303,39 +237,14 @@ class PlayerTracker:
         targeted_entity = m.player_get_targeted_entity(5)
         
         hands = m.player_hand_items()
-        main_hand_item = hands.main_hand.item if hands.main_hand else None
-        off_hand_item  = hands.off_hand.item if hands.off_hand else None
+        main_hand_item = hands.main_hand.get("item") if hands.main_hand else None
+        off_hand_item  = hands.off_hand.get("item") if hands.off_hand else None
         
         with self._state_lock:
             self.targeted_block  = targeted_block
             self.targeted_entity = targeted_entity
             self.main_hand_item  = main_hand_item
             self.off_hand_item   = off_hand_item
-    
-    
-    def _auto_select_tool(self) -> None:
-        if (not self._auto_tracking):
-            return
-        if (not self.main_hand_item):
-            return
-        if self.main_hand_item in C.HAND_ITEMS:
-            return
-        if self._combat_active:
-            return
-        
-        with self._state_lock:
-            targeted_block = self.targeted_block
-        
-        if (not targeted_block):
-            return
-        
-        try:
-            if targeted_block.type in C.SHOVEL_BREAKABLE:
-                m.player_inventory_select_slot(C.SHOVEL_SLOT)
-            else:
-                m.player_inventory_select_slot(C.PICKAXE_SLOT)
-        except Exception as e:
-            m.echo(f"{m_extra.txt_clr('r')}Error: {e}")
     
     
     def _sample_lava(self) -> None:
