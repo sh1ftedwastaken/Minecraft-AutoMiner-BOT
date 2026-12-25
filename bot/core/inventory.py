@@ -5,8 +5,8 @@ import bot.core.constants as C
 
 
 def _category(item: str) -> str | None:
-    if item.endswith("pickaxe"): return "pickaxe"      # BEFORE axe; "minecraft:pickaxe" has no underscore
-    elif item.endswith("_axe"): return "axe"             # "_axe" excludes pickaxe ("...pickaxe" ends in "kaxe")
+    if item.endswith("pickaxe"): return "pickaxe"    
+    elif item.endswith("_axe"): return "axe"            
     elif item.endswith("sword"): return "sword"
     elif item.endswith("shovel"): return "shovel"
     elif item in C.BUCKETS_ITEM: return "bucket"
@@ -27,7 +27,7 @@ _ANCHORS = (
 
 _TOOL_MATERIAL = {
     "netherite" : 5, "diamond" : 5,
-    "iron" : 4, "gold" : 3,
+    "iron" : 4, "golden" : 3,
     "copper" : 2,  "stone" : 1, 
     "wooden" : 0
 }
@@ -44,7 +44,7 @@ def _enchantments(nbt: str | None) -> dict:
 
 def _material_robustness(item: str) -> int:
     pattern = re.compile(
-    r"minecraft:(netherite|diamond|iron|gold|copper|stone|wooden)_(?:pickaxe|axe|shovel|hoe|sword)\b")
+    r"minecraft:(netherite|diamond|iron|golden|copper|stone|wooden)_(?:pickaxe|axe|shovel|hoe|sword)\b")
     match = pattern.search(item)
     if not match:
         return -1
@@ -53,6 +53,7 @@ def _material_robustness(item: str) -> int:
 
 class Inventory:
     def __init__(self) -> None:
+        # Tools
         self.best_sword: m.ItemStack | None = None
         self.sword_slot = -1
         self.best_axe: m.ItemStack | None = None
@@ -257,13 +258,3 @@ class Inventory:
             if best.slot != target:
                 self._move(best.slot, target)
             done.add(target)
-
-
-inventory = Inventory()
-equip_sword = inventory.equip_sword
-equip_pickaxe = inventory.equip_pickaxe
-equip_axe = inventory.equip_axe
-equip_shovel = inventory.equip_shovel
-organize_hotbar = inventory.organize_hotbar
-organize_inventory = inventory.organize_inventory
-
