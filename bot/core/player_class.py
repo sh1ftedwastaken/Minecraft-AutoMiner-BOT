@@ -7,6 +7,7 @@ import bot.core.minescript_extra as m_extra
 import bot.core.constants as C
 import bot.core.combat as combat
 
+from bot.core.inventory import Inventory
 
 class PlayerTracker:
     """Continuously tracks the local player state on the game tick."""
@@ -30,6 +31,8 @@ class PlayerTracker:
         self.targeted_entity = None
         self.main_hand_item: str | None = ""
         self.off_hand_item:  str | None = ""
+        
+        self.inventory = Inventory()
         
         # Private
         self._lava_around: set     = set()
